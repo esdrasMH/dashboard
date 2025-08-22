@@ -5,7 +5,6 @@
   grid:
     "header" auto
     "main" 1fr
-    "footer" auto
     / 1fr;
   gap: 1.6rem;
 }
@@ -20,9 +19,5 @@
   width: 100%;
   max-width: 1024px;
   margin: 0 auto;
-}
-.layout__footer {
-  height: 12.4rem;
-  grid-area: footer;
-  background-color: #004d93;
+  padding: 1.6rem;
 }
