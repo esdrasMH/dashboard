@@ -1,1 +1,152 @@
+// variables
+$primary-color: #ac43b8;
+$secondary-color: #004d93;
+$danger-color: #d32f2f;
+$hover-darken: 10%;
+$spacing: 1rem;
+$border-radius: 0.4rem;
+$font-size-base: 1.6rem;
 
+// contenedor
+.container {
+  margin-top: 2.4rem;
+  font-family: Arial, sans-serif;
+  padding: 1.6rem;
+}
+
+// botones
+.button {
+  padding: 0.75rem 1.8rem;
+  font-size: $font-size-base;
+  border: none;
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &--primary {
+    background-color: $primary-color;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background-color: darken($primary-color, $hover-darken);
+    }
+  }
+
+  &--secondary {
+    background-color: transparent;
+    color: $secondary-color;
+    border: 0.15rem solid $secondary-color;
+
+    &:hover:not(:disabled) {
+      background-color: $secondary-color;
+      color: #fff;
+    }
+  }
+
+  &--danger {
+    background-color: transparent;
+    color: $danger-color;
+    border: 0.15rem solid $danger-color;
+
+    &:hover:not(:disabled) {
+      background-color: $danger-color;
+      color: #fff;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// tabla de datos
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: $spacing * 2;
+
+  th,
+  td {
+    border: 0.1rem solid #ddd;
+    padding: 0.8rem;
+    text-align: left;
+  }
+
+  th {
+    background: #f5f5f5;
+  }
+
+  tbody tr:hover {
+    background-color: #f9f9f9;
+  }
+}
+
+// modal de registro
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  padding: $spacing * 2;
+  border-radius: $border-radius * 2;
+  width: 100%;
+  max-width: 40rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.2);
+
+  .modal__header {
+    font-size: 2rem;
+    margin-bottom: $spacing * 2;
+  }
+
+  .modal__field {
+    margin-bottom: $spacing * 2;
+  }
+
+  .modal__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .modal__input {
+    display: block;
+    width: 100%;
+    height: 4rem;
+    padding: 0.5rem;
+    border: 0.1rem solid #ccc;
+    border-radius: $border-radius;
+    font-size: $font-size-base;
+  }
+
+  .modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing * 1.5;
+  }
+}
+
+// ajuste responsive
+@media (max-width: 768px) {
+  .modal {
+    padding: $spacing * 1.5;
+    max-width: 90%;
+  }
+
+  .button {
+    width: 100%;
+    padding: 0.8rem 0;
+  }
+
+  .modal__actions {
+    flex-direction: column;
+    gap: $spacing;
+  }
+}

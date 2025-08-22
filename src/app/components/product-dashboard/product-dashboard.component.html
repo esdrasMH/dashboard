@@ -1,9 +1,11 @@
-<div>
-  <button (click)="toggleModal()">Agregar producto</button>
+<div class="container">
+  <button class="button button--primary" (click)="toggleModal()">
+    Agregar producto
+  </button>
 
   <!-- tabla de datos -->
-  <table>
-    <thead>
+  <table class="table">
+    <thead class="table__head">
       <tr>
         <th>Nombre</th>
         <th>Precio</th>
@@ -11,29 +13,76 @@
         <th>Acciones</th>
       </tr>
     </thead>
-    <tbody>
+    <tbody class="table__body">
       <tr *ngFor="let product of products">
         <td>{{ product.name }}</td>
         <td>{{ product.price | currency }}</td>
         <td>{{ product.stock }}</td>
         <td>
-          <button (click)="deleteProduct(product.id)">Eliminar</button>
+          <button
+            class="button button--danger"
+            (click)="deleteProduct(product.id)"
+          >
+            Eliminar
+          </button>
         </td>
       </tr>
     </tbody>
   </table>
 
-  <hr />
-
   <!-- modal de registro -->
-  <form [formGroup]="productForm" (ngSubmit)="addProduct()">
-    <input type="text" placeholder="Nombre" formControlName="name" /><br />
-    <input type="number" placeholder="Precio" formControlName="price" /><br />
-    <input type="number" placeholder="Stock" formControlName="stock" /><br />
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+      <h2 class="modal__header">Agregar producto</h2>
 
-    <div class="actions">
-      <button type="submit" [disabled]="productForm.invalid">Guardar</button>
-      <button type="button" (click)="toggleModal()">Cancelar</button>
+      <form [formGroup]="productForm" (ngSubmit)="addProduct()">
+        <div class="modal__field">
+          <label class="modal__label" for="name">Nombre</label>
+          <input
+            class="modal__input"
+            type="text"
+            formControlName="name"
+            id="name"
+          />
+        </div>
+
+        <div class="modal__field">
+          <label class="modal__label" for="price">Precio</label>
+          <input
+            class="modal__input"
+            type="number"
+            formControlName="price"
+            id="price"
+          />
+        </div>
+
+        <div class="modal__field">
+          <label class="modal__label" for="stock">Stock</label>
+          <input
+            class="modal__input"
+            type="number"
+            formControlName="stock"
+            id="stock"
+          />
+        </div>
+
+        <div class="modal__actions">
+          <button
+            class="button button--primary"
+            type="submit"
+            [disabled]="productForm.invalid"
+          >
+            Guardar
+          </button>
+          <button
+            class="button button--secondary"
+            type="button"
+            (click)="toggleModal()"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
     </div>
-  </form>
+  </div>
 </div>
