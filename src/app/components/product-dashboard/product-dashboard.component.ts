@@ -1,33 +1,33 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-
-interface Product {
-  id: number;
-  name: string;
-  price: number;
-  stock: number;
-}
+import { Product } from 'src/app/models/product.model';
+import { ProductService } from 'src/app/services/product.service';
 
 @Component({
   selector: 'app-product-dashboard',
   templateUrl: './product-dashboard.component.html',
   styleUrls: ['./product-dashboard.component.scss'],
 })
-export class ProductDashboardComponent {
-  products: Product[] = [
-    { id: 1, name: 'Laptop', price: 1200, stock: 10 },
-    { id: 2, name: 'Mouse', price: 25, stock: 50 },
-    { id: 3, name: 'Teclado', price: 45, stock: 30 },
-  ];
-
+export class ProductDashboardComponent implements OnInit {
+  products: Product[] = [];
   showModal = false;
   productForm: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private productService: ProductService) {
     this.productForm = this.fb.group({
       name: ['', Validators.required],
       price: [0, [Validators.required, Validators.min(1)]],
       stock: [0],
+    });
+  }
+
+  ngOnInit(): void {
+    this.loadProducts();
+  }
+
+  loadProducts() {
+    this.productService.getProducts().subscribe((data) => {
+      this.products = data;
     });
   }
 
@@ -38,16 +38,18 @@ export class ProductDashboardComponent {
 
   addProduct() {
     if (this.productForm.valid) {
-      const newProduct: Product = {
-        id: Date.now(),
-        ...this.productForm.value,
-      };
-      this.products.push(newProduct);
-      this.toggleModal();
+      const newProduct = { ...this.productForm.value };
+
+      this.productService.addProduct(newProduct).subscribe((product) => {
+        this.products.push(product);
+        this.toggleModal();
+      });
     }
   }
 
   deleteProduct(id: number) {
-    this.products = this.products.filter((p) => p.id !== id);
+    this.productService.deleteProduct(id).subscribe(() => {
+      this.products = this.products.filter((p) => p.id !== id);
+    });
   }
 }
