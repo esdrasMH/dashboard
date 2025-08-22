@@ -1,0 +1,39 @@
+<div>
+  <button (click)="toggleModal()">Agregar producto</button>
+
+  <!-- tabla de datos -->
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.name }}</td>
+        <td>{{ product.price | currency }}</td>
+        <td>{{ product.stock }}</td>
+        <td>
+          <button (click)="deleteProduct(product.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr />
+
+  <!-- modal de registro -->
+  <form [formGroup]="productForm" (ngSubmit)="addProduct()">
+    <input type="text" placeholder="Nombre" formControlName="name" /><br />
+    <input type="number" placeholder="Precio" formControlName="price" /><br />
+    <input type="number" placeholder="Stock" formControlName="stock" /><br />
+
+    <div class="actions">
+      <button type="submit" [disabled]="productForm.invalid">Guardar</button>
+      <button type="button" (click)="toggleModal()">Cancelar</button>
+    </div>
+  </form>
+</div>
